@@ -1,0 +1,199 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Project</title>
+  <style>
+    body {
+      font-family: "poppins", sans-serif;
+      background: linear-gradient(135deg,#6a11cb 0%,#2575fc 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .quiz-container {
+      background: #ffffff;
+      width: 450px;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+      animation:fadeIn 0.8s ease-in-out;
+    }
+    h2 {
+      margin-bottom: 20px;
+      font-size:22px;
+      color:#333;
+      font-weight:600;
+    }
+    .option {
+      display: block;
+      margin: 10px 0;
+      padding: 10px;
+      border: 2px solid #4CAF50;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size:16px;
+      background:#f9f9f9; 
+      width: 100%;
+    }
+    .option:hover {
+      background: #6a11cb;
+      color: white;
+      transform:scale(1.05);
+      box-shadow:0 5px 15px rgba(106,17,203,0.3);
+    }
+    #next-btn,#restartBtn{
+      margin-top: 10px;
+      padding: 10px;
+      background:linear-gradient(135deg,#ff512f,#dd2476);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size:16px;
+      font-weight:bold;
+      display: none;
+      transition:0.3s ease;
+    }
+    #next-btn:hover {
+      transform:translateY(-2px);
+      box-shadow: 0 5px 15px rgba(221,36,118,0.4);
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(-20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Quiz App</h1>
+    <h2 id="question">Question Text</h2>
+    <div id="options"></div>
+    <div id="result"></div>
+    <button id="next-btn">Next</button>
+    
+  </div>
+
+  <script>
+    // Quiz Questions (10 Questions)
+    const questions = [
+      {
+        question: "What does HTML stand for?",
+        options: ["Hyper Text Markup Language", "High Transfer Machine Language", "Hyper Transfer Markup Language", "Home Tool Markup Language"],
+        answer: "Hyper Text Markup Language"
+      },
+      {
+        question: "Which language is used for styling web pages?",
+        options: ["HTML", "CSS", "JavaScript", "Python"],
+        answer: "CSS"
+      },
+      {
+        question: "Which language is used for web interactivity?",
+        options: ["HTML", "CSS", "JavaScript", "C++"],
+        answer: "JavaScript"
+      },
+      {
+        question: "Which tag is used to create a hyperlink in HTML?",
+        options: ["<link>", "<a>", "<href>", "<h1>"],
+        answer: "<a>"
+      },
+      {
+        question: "Which symbol is used to select an ID in CSS?",
+        options: [". (dot)", "# (hash)", "* (star)", "$ (dollar)"],
+        answer: "# (hash)"
+      },
+      {
+        question: "JavaScript is a ______ language.",
+        options: ["Programming", "Markup", "Styling", "Database"],
+        answer: "Programming"
+      },
+      {
+        question: "Which HTML tag is used to display an image?",
+        options: ["<picture>", "<img>", "<src>", "<image>"],
+        answer: "<img>"
+      },
+      {
+        question: "Which of these is NOT a programming language?",
+        options: ["Python", "HTML", "C++", "Java"],
+        answer: "HTML"
+      },
+      {
+        question: "In JavaScript, which symbol is used for comments?",
+        options: ["//", "/* */", "#", "<!-- -->"],
+        answer: "//"
+      },
+      {
+        question: "CSS stands for?",
+        options: ["Creative Style System", "Cascading Style Sheets", "Computer Styled Sections", "Colorful Style Sheet"],
+        answer: "Cascading Style Sheets"
+      }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+    
+
+    const questionElement = document.getElementById("question");
+    const optionsElement = document.getElementById("options");
+    const nextBtn = document.getElementById("next-btn");
+    const result=document.getElementById("result");
+    
+    
+
+    function loadQuestion() {
+    
+      const currentQ = questions[currentIndex];
+      questionElement.textContent = currentQ.question;
+      optionsElement.innerHTML = "";
+
+      currentQ.options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.textContent = option;
+        btn.classList.add("option");
+        btn.onclick = () => checkAnswer(option, currentQ.answer);
+        optionsElement.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected, correct) {
+      if (selected === correct) {
+        score++;
+        alert("✅ Correct!");
+      } else {
+        alert("❌ Wrong! Correct Answer: " + correct);
+      }
+      nextBtn.style.display = "block";
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentIndex++;
+      nextBtn.style.display = "none";
+
+      if (currentIndex < questions.length) {
+        loadQuestion();
+      } else {
+        result.textContent = `You scored ${score} out of ${questions.length}! 🎉`;
+        optionsElement.innerHTML = "";
+        nextBtn.style.display = "none";
+      }
+    });
+
+    // Start Quiz
+    loadQuestion();
+  </script>
+</body>
+</html>
